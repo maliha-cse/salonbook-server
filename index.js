@@ -12,6 +12,7 @@ import appointmentsRoutes from "./routes/appointments.routes.js";
 import { createAppointmentIndexes } from "./utils/appointmentIndexes.js";
 import adminAppointmentsRoutes from "./routes/adminAppointments.routes.js";
 import imageUploadRoutes from "./routes/imageUpload.routes.js";
+import adminUsersRoutes from "./routes/adminUsers.routes.js";
 
 dotenv.config();
 
@@ -39,6 +40,8 @@ const startServer = async () => {
     app.use(express.json());
 
     app.use("/api/token", tokenRoutes);
+
+    app.use("/api/admin/users", adminUsersRoutes);
 
     // Public service routes
     app.use("/api/services", servicesRoutes);

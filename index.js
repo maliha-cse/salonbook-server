@@ -11,6 +11,7 @@ import tokenRoutes from "./routes/token.routes.js";
 import appointmentsRoutes from "./routes/appointments.routes.js";
 import { createAppointmentIndexes } from "./utils/appointmentIndexes.js";
 import adminAppointmentsRoutes from "./routes/adminAppointments.routes.js";
+import imageUploadRoutes from "./routes/imageUpload.routes.js";
 
 dotenv.config();
 
@@ -44,6 +45,8 @@ const startServer = async () => {
 
     // Admin-only service management routes
     app.use("/api/admin/services", adminServicesRoutes);
+
+    app.use("/api/admin/upload-image", imageUploadRoutes);
 
     // Customer appointment routes
     app.use("/api/appointments", appointmentsRoutes);

@@ -1,4 +1,5 @@
 
+import { ObjectId } from "mongodb";
 import { getDB } from "../config/db.js";
 
 // Get all customers
@@ -7,13 +8,12 @@ export const getAllCustomers = async (req, res) => {
     const db = getDB();
 
     const customers = await db
-      .collection("users")
+      .collection("user")
       .find(
         { role: "customer" },
         {
           projection: {
             _id: 1,
-            id: 1,
             name: 1,
             email: 1,
             image: 1,
@@ -33,7 +33,6 @@ export const getAllCustomers = async (req, res) => {
     });
   } catch (error) {
     console.error("Get customers error:", error);
-
     return res.status(500).json({
       success: false,
       message: "Failed to fetch customers.",
@@ -46,20 +45,17 @@ export const blockCustomer = async (req, res) => {
   try {
     const { id } = req.params;
 
-    if (!id) {
+    if (!ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
-        message: "Customer ID is required.",
+        message: "Invalid customer ID.",
       });
     }
 
     const db = getDB();
 
-    const result = await db.collection("users").updateOne(
-      {
-        id,
-        role: "customer",
-      },
+    const result = await db.collection("user").updateOne(
+      { _id: new ObjectId(id), role: "customer" },
       {
         $set: {
           isBlocked: true,
@@ -81,7 +77,6 @@ export const blockCustomer = async (req, res) => {
     });
   } catch (error) {
     console.error("Block customer error:", error);
-
     return res.status(500).json({
       success: false,
       message: "Failed to block customer.",
@@ -94,20 +89,17 @@ export const unblockCustomer = async (req, res) => {
   try {
     const { id } = req.params;
 
-    if (!id) {
+    if (!ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
-        message: "Customer ID is required.",
+        message: "Invalid customer ID.",
       });
     }
 
     const db = getDB();
 
-    const result = await db.collection("users").updateOne(
-      {
-        id,
-        role: "customer",
-      },
+    const result = await db.collection("user").updateOne(
+      { _id: new ObjectId(id), role: "customer" },
       {
         $set: {
           isBlocked: false,
@@ -129,7 +121,6 @@ export const unblockCustomer = async (req, res) => {
     });
   } catch (error) {
     console.error("Unblock customer error:", error);
-
     return res.status(500).json({
       success: false,
       message: "Failed to unblock customer.",

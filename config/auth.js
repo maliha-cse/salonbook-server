@@ -23,13 +23,24 @@ export const createAuth = () => {
       minPasswordLength: 6,
     },
 
+    advanced: {
+      cookies: {
+        state: {
+          attributes: {
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+            secure: process.env.NODE_ENV === "production",
+          },
+        },
+      },
+    },
+
     socialProviders: googleEnabled
       ? {
-          google: {
-            clientId: process.env.GOOGLE_CLIENT_ID,
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-          },
-        }
+        google: {
+          clientId: process.env.GOOGLE_CLIENT_ID,
+          clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+        },
+      }
       : {},
 
     user: {
